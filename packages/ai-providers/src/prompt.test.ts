@@ -116,3 +116,12 @@ describe('element property rules in the system prompt', () => {
     expect(prompt).not.toMatch(/button: [^\n]*fontSize \(required\)/);
   });
 });
+describe('plan JSON schema element properties', () => {
+  it('limits element property values to scalars so local models do not wrap them in objects', () => {
+    const text = JSON.stringify(PLAN_JSON_SCHEMA);
+    expect(text).not.toContain('"additionalProperties":{}');
+    expect(text).toContain(
+      '"additionalProperties":{"anyOf":[{"type":"string"},{"type":"number"},{"type":"boolean"}]}',
+    );
+  });
+});
