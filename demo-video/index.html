@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0d0b16;
+        --panel: #191724;
+        --ink: #f4f1ff;
+        --muted: #b3acd1;
+        --ghost: #a78bfa;
+        --orange: #ff7a1a;
+        --font-display: 'Space Mono', monospace;
+        --font-body: 'Inter', sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
+      video.clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+      }
+      .full {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: radial-gradient(1200px 700px at 50% 40%, #241a45 0%, var(--ground) 70%);
+      }
+      .kicker {
+        font-family: var(--font-display);
+        font-size: 30px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ghost);
+        margin-bottom: 28px;
+      }
+      .h1 {
+        font-size: 150px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .h1 b {
+        color: var(--orange);
+      }
+      .sub {
+        margin-top: 34px;
+        font-size: 44px;
+        color: var(--muted);
+        font-weight: 400;
+        max-width: 1400px;
+        line-height: 1.3;
+      }
+      .mark {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 30px;
+      }
+      .cap {
+        position: absolute;
+        left: 160px;
+        right: 160px;
+        bottom: 96px;
+        padding: 22px 34px;
+        background: rgba(13, 11, 22, 0.88);
+        border-left: 8px solid var(--orange);
+        border-radius: 10px;
+        font-size: 44px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .badge {
+        position: absolute;
+        top: 70px;
+        right: 90px;
+        padding: 12px 26px;
+        background: var(--ghost);
+        color: #12091f;
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 700;
+        border-radius: 999px;
+      }
+      .badge.warn {
+        background: var(--orange);
+      }
+      .card {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        background: radial-gradient(1200px 800px at 20% 30%, #2a1d52 0%, var(--ground) 70%);
+      }
+      .card .left {
+        width: 760px;
+        padding: 0 0 0 160px;
+      }
+      .card .num {
+        font-family: var(--font-display);
+        font-size: 30px;
+        color: var(--ghost);
+        letter-spacing: 0.14em;
+      }
+      .card .big {
+        font-size: 120px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+        margin-top: 18px;
+      }
+      .card .big b {
+        color: var(--orange);
+      }
+      .card .right {
+        flex: 1;
+        padding: 0 160px 0 40px;
+      }
+      .card ul {
+        list-style: none;
+      }
+      .card li {
+        font-size: 42px;
+        line-height: 1.3;
+        padding: 22px 0 22px 34px;
+        border-left: 6px solid var(--ghost);
+        margin-bottom: 26px;
+        background: rgba(25, 23, 36, 0.8);
+      }
+      .card li code {
+        font-family: var(--font-display);
+        color: var(--orange);
+        font-size: 38px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 700px);
+        gap: 30px 60px;
+        text-align: left;
+      }
+      .stat {
+        text-align: left;
+      }
+      .stat .n {
+        font-size: 130px;
+        font-weight: 900;
+        color: var(--orange);
+        letter-spacing: -0.04em;
+      }
+      .stat .l {
+        font-size: 36px;
+        color: var(--muted);
+      }
+      .url {
+        font-family: var(--font-display);
+        font-size: 50px;
+        color: var(--ink);
+        margin-top: 18px;
+      }
+      .url span {
+        color: var(--ghost);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="147"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- 0 - 4.5 title -->
+      <div id="title" class="full clip" data-start="0" data-duration="4.5" data-track-index="1">
+        <svg class="mark" viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="8" fill="#191724" />
+          <path
+            d="M6 27V14C6 8.48 10.48 4 16 4s10 4.48 10 10v13l-3.33-2.67L19.33 27 16 24.33 12.67 27l-3.34-2.67z"
+            fill="#a78bfa"
+            transform="translate(0 .5)"
+          />
+          <circle cx="12.5" cy="14" r="1.8" fill="#191724" />
+          <circle cx="19.5" cy="14" r="1.8" fill="#191724" />
+        </svg>
+        <div class="h1" id="title-h">Ghost<b>Stack</b></div>
+        <div class="sub" id="title-s">
+          HyperCard, resurrected. Build small apps from cards. Local-first. Built with Kiro.
+        </div>
+      </div>
+
+      <!-- clips -->
+      <video
+        id="v-play"
+        class="clip"
+        src="assets/play.mp4"
+        muted
+        playsinline
+        data-start="4.5"
+        data-duration="13.83"
+        data-track-index="2"
+      ></video>
+      <video
+        id="v-edit"
+        class="clip"
+        src="assets/edit.mp4"
+        muted
+        playsinline
+        data-start="18.33"
+        data-duration="16.06"
+        data-track-index="2"
+      ></video>
+      <video
+        id="v-ai"
+        class="clip"
+        src="assets/ai.mp4"
+        muted
+        playsinline
+        data-start="34.4"
+        data-duration="29"
+        data-track-index="2"
+      ></video>
+      <video
+        id="v-export"
+        class="clip"
+        src="assets/export.mp4"
+        muted
+        playsinline
+        data-start="63.4"
+        data-duration="13.56"
+        data-track-index="2"
+      ></video>
+
+      <!-- captions on the product clips -->
+      <div id="c1" class="cap clip" data-start="4.8" data-duration="4.4" data-track-index="5">
+        Live on Vercel. Start from a template: a branching quiz.
+      </div>
+      <div id="c2" class="cap clip" data-start="9.4" data-duration="8.6" data-track-index="5">
+        Play it. Your answer decides the next card.
+      </div>
+      <div id="c3" class="cap clip" data-start="18.6" data-duration="6.4" data-track-index="5">
+        Edit it. Every element can have behaviors.
+      </div>
+      <div id="c4" class="cap clip" data-start="25.2" data-duration="9" data-track-index="5">
+        Blocks or GhostScript. One safe AST. No eval.
+      </div>
+      <div id="c5" class="cap clip" data-start="34.7" data-duration="13.4" data-track-index="5">
+        Ask a local model (Ollama, gemma3:4b). Nothing leaves this PC.
+      </div>
+      <div id="b1" class="badge warn clip" data-start="48.4" data-duration="2.3" data-track-index="6">
+        model thinking, 8x speed
+      </div>
+      <div id="c6" class="cap clip" data-start="50.9" data-duration="3.7" data-track-index="5">
+        Review the plan. Nothing changes until you approve.
+      </div>
+      <div id="c7" class="cap clip" data-start="54.8" data-duration="8.4" data-track-index="5">
+        One approval, one undo step. Revert any time.
+      </div>
+      <div id="c8" class="cap clip" data-start="63.7" data-duration="6.4" data-track-index="5">
+        Export a standalone web app.
+      </div>
+      <div id="c9" class="cap clip" data-start="70.3" data-duration="6.4" data-track-index="5">
+        It runs from file://. No editor, no server, no AI.
+      </div>
+
+      <!-- Kiro hero -->
+      <div id="kiro-hero" class="full clip" data-start="77" data-duration="4.5" data-track-index="1">
+        <div class="kicker">How it was made</div>
+        <div class="h1" id="kiro-h">Built with <b>Kiro</b></div>
+        <div class="sub" id="kiro-s">Specs. Steering. Hooks. Custom agents. MCP. Property tests.</div>
+      </div>
+      <video
+        id="v-kiro"
+        class="clip"
+        src="assets/kiro-ide.mp4"
+        muted
+        playsinline
+        data-start="81.5"
+        data-duration="18"
+        data-track-index="2"
+      ></video>
+      <div id="kb" class="badge clip" data-start="81.8" data-duration="17.4" data-track-index="6">
+        Kiro IDE
+      </div>
+      <div id="kc" class="cap clip" data-start="82.2" data-duration="16.8" data-track-index="5">
+        Kiro IDE working in this repo: the agent, the hooks and the tests.
+      </div>
+
+      <!-- Kiro feature cards, 5 s each, text read from the repository -->
+      <div id="k1" class="card clip" data-start="99.5" data-duration="5" data-track-index="1">
+        <div class="left">
+          <div class="num">01 / 06</div>
+          <div class="big">Specs</div>
+        </div>
+        <div class="right">
+          <ul>
+            <li><code>.kiro/specs/</code> holds 11 specs</li>
+            <li>Requirements, design, tasks per chunk (M2.1 to M3.2)</li>
+            <li>m1-foundation: 69 tasks done, 24 property tests passed</li>
+          </ul>
+        </div>
+      </div>
+      <div id="k2" class="card clip" data-start="104.5" data-duration="5" data-track-index="1">
+        <div class="left">
+          <div class="num">02 / 06</div>
+          <div class="big">Steer&shy;ing</div>
+        </div>
+        <div class="right">
+          <ul>
+            <li>10 steering files in <code>.kiro/steering/</code></li>
+            <li>All four modes: always, auto, fileMatch, manual</li>
+            <li>One UI contract keeps every slice on one shell and one theme</li>
+          </ul>
+        </div>
+      </div>
+      <div id="k3" class="card clip" data-start="109.5" data-duration="5" data-track-index="1">
+        <div class="left">
+          <div class="num">03 / 06</div>
+          <div class="big">Hooks</div>
+        </div>
+        <div class="right">
+          <ul>
+            <li><code>guard-writes</code> blocks secrets, eval and a gitignored .kiro</li>
+            <li><code>session-brief</code> starts each session from the real repo state</li>
+            <li><code>typecheck-on-stop</code> and <code>task-completion-review</code></li>
+          </ul>
+        </div>
+      </div>
+      <div id="k4" class="card clip" data-start="114.5" data-duration="5" data-track-index="1">
+        <div class="left">
+          <div class="num">04 / 06</div>
+          <div class="big">Custom agents</div>
+        </div>
+        <div class="right">
+          <ul>
+            <li><code>orchestrator</code> locks the contract, audits, merges</li>
+            <li><code>slice-builder</code> works in its own git worktree</li>
+            <li><code>reviewer</code> is read-only. 8 worktree slices merged</li>
+          </ul>
+        </div>
+      </div>
+      <div id="k5" class="card clip" data-start="119.5" data-duration="5" data-track-index="1">
+        <div class="left">
+          <div class="num">05 / 06</div>
+          <div class="big">Property tests</div>
+        </div>
+        <div class="right">
+          <ul>
+            <li>27 test files use fast-check</li>
+            <li>A property found a card id that broke .gsp export</li>
+            <li>Fixed at the domain boundary before AI or MCP could hit it</li>
+          </ul>
+        </div>
+      </div>
+      <div id="k6" class="card clip" data-start="124.5" data-duration="5" data-track-index="1">
+        <div class="left">
+          <div class="num">06 / 06</div>
+          <div class="big">MCP</div>
+        </div>
+        <div class="right">
+          <ul>
+            <li>GhostStack ships its own MCP server</li>
+            <li>An agent reads the Stack and proposes a plan</li>
+            <li>The plan waits for your approval. An MCP client built and exported an app</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- numbers -->
+      <div id="stats" class="full clip" data-start="129.5" data-duration="5.5" data-track-index="1">
+        <div class="kicker">Checked, not claimed</div>
+        <div class="stats">
+          <div class="stat">
+            <div class="n">820</div>
+            <div class="l">unit and property tests</div>
+          </div>
+          <div class="stat">
+            <div class="n">87</div>
+            <div class="l">browser flows pass in Chromium</div>
+          </div>
+          <div class="stat">
+            <div class="n">3</div>
+            <div class="l">AI providers: demo, Ollama, hosted</div>
+          </div>
+          <div class="stat">
+            <div class="n">0</div>
+            <div class="l">npm audit vulnerabilities</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- outro -->
+      <div id="outro" class="full clip" data-start="135" data-duration="12" data-track-index="1">
+        <svg class="mark" viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="8" fill="#191724" />
+          <path
+            d="M6 27V14C6 8.48 10.48 4 16 4s10 4.48 10 10v13l-3.33-2.67L19.33 27 16 24.33 12.67 27l-3.34-2.67z"
+            fill="#a78bfa"
+            transform="translate(0 .5)"
+          />
+          <circle cx="12.5" cy="14" r="1.8" fill="#191724" />
+          <circle cx="19.5" cy="14" r="1.8" fill="#191724" />
+        </svg>
+        <div class="h1" id="outro-h">Ghost<b>Stack</b></div>
+        <div class="sub" id="outro-s">Try it now. It runs in your browser.</div>
+        <div class="url" id="outro-u1"><span>app</span> ghoststack-tau.vercel.app</div>
+        <div class="url" id="outro-u2"><span>code</span> github.com/edgiaxel/GhostStack</div>
+        <div class="sub" id="outro-t" style="font-size: 34px">
+          Apache-2.0 &middot; Resurrection &middot; #KiroweenHackathon26
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Every timed overlay fades in over 0.35 s and out over 0.3 s, from its own data attributes.
+      document.querySelectorAll('.cap, .badge, .card, .full').forEach((el) => {
+        const s = parseFloat(el.dataset.start);
+        const d = parseFloat(el.dataset.duration);
+        if (el.id !== 'title')
+          tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' }, s);
+        if (!el.classList.contains('full') || el.id !== 'outro') {
+          tl.to(el, { opacity: 0, duration: 0.3, ease: 'power2.in' }, s + d - 0.32);
+        }
+      });
+      document.querySelectorAll('.cap').forEach((el) => {
+        const s = parseFloat(el.dataset.start);
+        tl.fromTo(el, { y: 24 }, { y: 0, duration: 0.4, ease: 'power3.out' }, s);
+      });
+      document.querySelectorAll('.card li').forEach((el, i) => {
+        const s = parseFloat(el.closest('.card').dataset.start);
+        const k = i % 3;
+        tl.fromTo(
+          el,
+          { x: 60, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' },
+          s + 0.35 + k * 0.5,
+        );
+      });
+      document.querySelectorAll('.card .big').forEach((el) => {
+        const s = parseFloat(el.closest('.card').dataset.start);
+        tl.fromTo(el, { x: -50 }, { x: 0, duration: 0.6, ease: 'power3.out' }, s);
+      });
+      tl.fromTo(
+        '#title-h',
+        { y: 40, scale: 0.94 },
+        { y: 0, scale: 1, duration: 0.8, ease: 'power3.out' },
+        0.1,
+      );
+      tl.fromTo('#kiro-h', { scale: 0.9 }, { scale: 1, duration: 0.9, ease: 'back.out(1.6)' }, 77.1);
+      tl.fromTo(
+        '.stat',
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.3, ease: 'power3.out' },
+        130,
+      );
+      tl.fromTo(
+        '#outro-u1, #outro-u2',
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.35, ease: 'power3.out' },
+        136.2,
+      );
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

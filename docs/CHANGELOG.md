@@ -7,6 +7,9 @@ This file records completed work only. Do not list planned features or unverifie
 ## [Unreleased]
 
 ### Added
+- M4: static deployment on Vercel (`vercel.json`, https://ghoststack-tau.vercel.app) with a deployed-build smoke test (`tests/e2e/deployed-smoke.spec.ts`).
+- M4: README with a Kiro-first section, `docs/SUBMISSION.md` (Devpost text and checklist), `docs/DEMO-SCRIPT.md` (timeline and voiceover), and the demo video sources (`scripts/demo/`, `demo-video/`).
+- M3.6: live Ollama check (`tests/e2e/m3-live-ollama.spec.ts`), passed with `gemma3:4b` on 2026-11-29.
 - M3.0 to M3.5: AI plan contract and command allowlist; `ai-core` (plan parsing, dry run, summary, context, transaction with checkpoint and revert); `ai-providers` (offline demo, Ollama, OpenAI-compatible); AI panel with provider settings, consent, review, approve, progress, report and revert; MCP server (stdio plus loopback WebSocket bridge) with six tools and an approval queue. Live verification is listed under Verified.
 - M2.1: tokens v2, five accent presets (AA checked in tests), generated brand, 16-component kit, `/design` gallery.
 - M2.2: menu bar, tool rail, status bar, resizable and collapsible panels, console drawer, canvas zoom and pan, shortcut sheet.
@@ -38,6 +41,7 @@ This file records completed work only. Do not list planned features or unverifie
 - The `#/design` gallery is no longer linked from the top bar (test and review page only).
 
 ### Fixed
+- AI plan schema: element property values are limited to string, number or boolean in the schema sent to the model, because Ollama treated an open record as any JSON and small models wrapped every value in an object. Prompt rules and a regression test added.
 
 - Hosted providers could not produce a usable plan. The plan JSON schema dropped every behavior action branch, leaving an empty `oneOf` that OpenAI-style servers reject. Model output now gets empty element and behavior defaults and creates Cards before the elements that link to them; every step is still checked by the dry run before review.
 - Top bar overflowed by 12 px at 390 px on Linux (wider fallback font), failing CI.

@@ -3,7 +3,7 @@
 > **Purpose:** the working record behind the hackathon write-up. Kiroween judges look for how effectively Kiro was used, so this file separates what was done, what is configured but not yet exercised, and what still has to be done to produce real evidence.
 > **Rule:** claim only what the repository or the Kiro session history can show. Items marked **confirm** need the owner, who knows how Kiro was used outside this repository.
 > **Machine-generated companion:** `docs/KIRO-EVIDENCE.md` (run `npm run evidence`). It lists the configuration, spec progress, hook events and git history. This file holds the narrative.
-> **Category:** Resurrection (owner decision, 2026-11-26). **Last updated:** 2026-11-26.
+> **Category:** Resurrection (owner decision, 2026-11-26). **Last updated:** 2026-11-29.
 
 ## 1. What the hackathon asks for
 
@@ -12,11 +12,11 @@ The submission must include the `/.kiro` directory at the repository root (it is
 | Topic the write-up must answer | Where the evidence is | Status |
 |---|---|---|
 | Kiro IDE, CLI, Web or Crew, and how they differed | Section 3 | IDE used. The others are optional (see the recommendation) |
-| Custom agents | `.kiro/agents/` | Defined 2026-11-26. Not yet used in a session |
-| Agent hooks | `.kiro/hooks/`, `.kiro/evidence/` | `guard-writes` fired in a live session and blocked a write (logged). The other three are pending a session start or a finished turn |
-| Spec-driven development vs vibe coding | `.kiro/specs/m1-foundation/` | A real Kiro spec is restored (69 tasks done, 24 property tests passed). Chunks M2.1 to M2.8 will add more |
+| Custom agents | `.kiro/agents/` | Defined 2026-11-26. The M3 and M4 work was driven by the owner's pasted orchestration prompt in the default agent; the custom agents were not run in a recorded session. Say "defined", not "used" |
+| Agent hooks | `.kiro/hooks/`, `.kiro/evidence/` | `guard-writes` fired in a live session and blocked a write (logged). `session-brief` ran at 4 session starts (logged, 2026-11-26 to 2026-11-29). `typecheck-on-stop` and `task-completion-review` have no logged event |
+| Spec-driven development vs vibe coding | `.kiro/specs/m1-foundation/` | 11 specs in `.kiro/specs/`: `m1-foundation` (69 tasks done, 24 property tests passed), M2.1 to M2.8, and requirements for M3.1 and M3.2. Task checkboxes were not kept current in the M2.x specs |
 | Steering docs | `.kiro/steering/` | 10 files, all four inclusion modes used |
-| MCP | `.kiro/settings/mcp.json` | GitHub MCP configured, not used. The product's own MCP server is M3 |
+| MCP | `.kiro/settings/mcp.json` | GitHub MCP configured in `.kiro/settings/mcp.json`. The product's own MCP server (`packages/mcp-server`) was exercised by an SDK client that built and exported an app |
 | Property-based testing | `fast-check` tests, spec `pbtResults` | Used in code and in the spec. One real finding (section 4.7) |
 | Kiro powers | none | Not used. Skills were used (section 4.8) |
 
@@ -70,7 +70,7 @@ Strategy that made the difference (observed, not assumed):
 - **A real Kiro spec is in the tree again:** `.kiro/specs/m1-foundation/`, restored on 2026-11-26 from commit `38b4ba0^`, byte-identical (checked with `git diff`). It has `requirements.md`, `design.md` (with a Correctness Properties section), `tasks.md`, plus Kiro's own `.config.kiro` and `tasks.meta.json`. Facts from the files: workflow `requirements-first`, 69 tasks all checked, 24 recorded property-test results all `passed`.
 - **What it is and is not.** It was created and executed in the first attempt (committed 2026-11-16, updated 2026-11-24). The owner's clean-slate reset on 2026-11-25 removed that implementation and the spec. The M1 code in the repository today was rebuilt from a contract and slice briefs, not from this spec. Present it as evidence of how Kiro's spec workflow was used on this project, not as the design of the current code. History: commits `47f6f03`, `8ca7420`, removed in `38b4ba0`, restored here.
 - **Honest gap:** M2 itself (the current implementation) was built from a written contract and hand-written briefs in `docs/handoffs/m2/`, not from Kiro spec files. Do not call those Kiro specs.
-- **Plan:** every M2.x chunk runs through Kiro's Spec workflow (`.kiro/specs/README.md` has the order and the properties to request), so the repository ends with seven or eight more real specs linked to PRD IDs.
+- **Result (2026-11-29):** the repository holds 11 specs. M2.1 to M2.8 each have requirements, design and tasks. M3.1 and M3.2 have requirements only; M3.3 and M3.5 ran from the briefs in `docs/handoffs/m3/`. Task checkboxes in the M2.x specs were not maintained as work finished (`docs/KIRO-EVIDENCE.md` shows them open), so the code, tests and handoffs are the record of completion, not those boxes.
 - **Spec versus vibe coding (fill in with real numbers after the chunks):** compare one chunk built from a spec with one built by direct prompting, using the same checks: defects found by the audit flows, rework count, time to a green gate.
 
 ### 4.3 Hooks
@@ -109,6 +109,8 @@ Mock-server tests passed, but the first real OpenRouter run produced no usable p
 2. JSON mode alone let the model write `command` as a string and leave out required element properties. Structured output is now on for OpenRouter, and the prompt lists the properties of each element type, generated from the element schemas.
 3. The model left out empty defaults (`behaviors`, `conditions`, `enabled`, ids) and created buttons before the Cards they link to. The output normalizer fills only empty data and moves Card creation first. The dry run and the approval gate still check every step.
 
+### 4.5.2 What the live local model run found (2026-11-29)
+The first real Ollama run (`gemma3:4b`, RTX 3050 6 GB) connected and returned a plan, but the dry run rejected it: every element property value came back as `{"value": ...}` instead of a plain value. The review screen showed the failing step, Approve stayed disabled and the project was untouched, so the gate did its job. The cause was in the model schema: element `properties` was an open record (`additionalProperties: {}`), which Ollama's schema-to-grammar step treats as any JSON value. A prompt example did not help. The fix limits property values to string, number or boolean in the schema sent to the model (`packages/ai-providers/src/prompt.ts`, regression test `prompt.test.ts`). After it, `gemma3:4b` passed plan, review, approve, preview and undo (`tests/e2e/m3-live-ollama.spec.ts`). `qwen2.5:3b` produced a plan that used an unknown state variable; the dry run rejected it. Small models stay unreliable, and the approval gate is what makes them safe to offer.
 ### 4.6 Property-based testing
 
 `fast-check` properties live next to the code (list in `.kiro/steering/property-testing.md`). Areas covered: GhostScript round trip, runtime safety, layout identity, z-order permutation, resize geometry, undo and redo, `.gsp` round trip. The restored spec also holds Kiro's recorded results (24 passed).
@@ -126,6 +128,9 @@ Do not claim more than this. If later chunks find more, add them with the shrunk
 - **Skills (user level, not in the repository):** antislop (UI quality), caveman (terse replies), Playwright CLI (browser flows), lean-build, safe-refactor and others were available to the agent. The owner's orchestration prompt invokes them. They are outside `.kiro/`, so judges cannot see them; describe them in the write-up as workflow aids.
 - **Stretch:** package the GhostStack orchestration workflow as a Kiro power (`POWER.md` plus the steering and agent files) so other projects can reuse it. Only if time allows.
 
+### 4.9 Release tooling (2026-11-29)
+- **Vercel.** The static build deploys with `vercel.json` (`npm run build`, output `apps/web/dist`). The Vercel CLI was already installed and signed in. The Vercel playbook's optional steps (plugin, skills, MCP connection) were not run: the deployment needs none of them, and Kiro's MCP configuration was left unchanged. The live URL passes `tests/e2e/deployed-smoke.spec.ts`.
+- **Demo video.** App scenes are recorded from the running app by `scripts/demo/record.mjs` (Playwright, real clicks, a real local Ollama call). The cut is a HyperFrames composition (`demo-video/`, rendered with `npx hyperframes render`). The Kiro IDE footage is the owner's own screen recording.
 ## 5. Evidence: what is automatic and what is manual
 
 **Automatic (nothing for you to do):**
@@ -161,7 +166,7 @@ Skipping screenshots is acceptable. The generated report and the committed logs 
 
 ## 7. Open items
 
-1. Confirm what other Kiro surfaces were used before this repository (CLI, Web, Crew) for section 3. If none, the IDE-only answer stands.
+1. Confirm what other Kiro surfaces were used before this repository (CLI, Web, Crew) for section 3. If none, the IDE-only answer stands. `docs/SUBMISSION.md` currently says IDE only.
 2. Decide whether to run the `reviewer` agent once from the CLI (section 3). Optional.
 3. Run the next session with the new agents, then update sections 4.3 and 4.4 with real observations and take screenshots 1 to 4.
 4. When the first M2.x spec finishes, record its numbers for the spec-versus-direct-prompting comparison in section 4.2.

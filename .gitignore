@@ -11,3 +11,10 @@ test-results/
 .DS_Store
 .worktrees/
 apps/web/public/player.standalone.js
+.vercel/
+.vercel
+.env*
+out/
+demo-video/.hyperframes/
+demo-video/assets/*.mp4
+.env.local

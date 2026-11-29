@@ -1,49 +1,47 @@
-# HANDOFF: M3 closed, ready for M4 (2026-11-27)
+# HANDOFF: M0 to M3 closed, M4 deployed, submission text ready (2026-11-29)
 
 ## State
 
-- M2.1 to M2.8 and M3.0 to M3.6 are on `main` and verified. The only open M3 item is a live Ollama run (no Ollama on the build machine).
-- CI is green on a GitHub runner (run 46036530838): typecheck, lint, format, unit tests, build, bundle budget, Chromium e2e.
-- The repository is public, Apache-2.0, with `.kiro/` committed.
+- M0 to M3 are on `main` and verified, including a live local-model run (Ollama `gemma3:4b`, 2026-11-29).
+- The app is live on Vercel: https://ghoststack-tau.vercel.app (project `ghoststack`, `vercel.json`). `tests/e2e/deployed-smoke.spec.ts` passes against it.
+- The repository is public, Apache-2.0, with `.kiro/` committed. The README opens with a "Built with Kiro" section.
+- Demo video: a silent 2:27 cut is rendered at `out/demo/ghoststack-demo.mp4` (git-ignored; the sources are in `demo-video/` and `scripts/demo/`). The Kiro IDE segment is the owner's `docs/Kiro_IDE.mp4`.
 
-## Verified (commands run 2026-11-27)
+## Left for the owner (nothing here can be done by the agent)
 
-- `npm run typecheck`, `lint`, `format:check`, `test` (72 files, 820 tests), `build`, `bundle:check` (entry 285.3 kB, player 108.6 kB), `test:hooks` (9 of 9). `npm audit`: 0 vulnerabilities.
-- `GS_NO_WEBSERVER=1 npx playwright test` against a dev server I started: 87 passed, 3 skipped (`audit-screens` without `AUDIT_SHOTS`, one existing skip, the live spec without a key).
-- `GS_BROWSERS=firefox,webkit` on the core flows: all pass. Single failures seen once each under load passed on reruns.
-- Live hosted provider: `node --env-file=.env node_modules/@playwright/test/cli.js test m3-live-openrouter` (OpenRouter, `openai/gpt-4o-mini`): consent, plan, approve, undo, redo, save, preview, no key in storage. Passed.
-- MCP: `tests/e2e/m3-mcp-build-app.spec.ts`. An SDK stdio client pairs with the tab, proposes an inventory app, the creator approves, and the app runs in preview and as a web export from `file://`.
-- Offline: `tests/e2e/m3-critical-journey.spec.ts`. The demo adapter with the network off, approve, `.gsp` export and re-import, preview.
+1. Record the voiceover with `docs/DEMO-SCRIPT.md`, optionally replace the Kiro clip, render again, upload to YouTube as Public, and paste the URL into the Devpost form and `README.md`.
+2. Fill the Devpost form from `docs/SUBMISSION.md`. Request credits only if still needed (closed Dec 1, 12:00 PM PT).
+3. Optional bonus: publish a blog post and a social post (`#KiroweenHackathon26` first), then add the URLs. Drafts are in `docs/SUBMISSION.md`.
+
+## Verified (commands run 2026-11-29)
+
+- `npm ci`, `npm run typecheck`, `npm test` (72 files, 821 tests), `npm run build`, `npm run bundle:check` (entry 285.3 kB, player 108.6 kB).
+- `OLLAMA_MODEL=gemma3:4b GS_NO_WEBSERVER=1 npx playwright test m3-live-ollama`: passed. `qwen2.5:3b`: the dry run rejected its plan (unknown state variable); the project stayed untouched.
+- `GS_DEPLOY_URL=https://ghoststack-tau.vercel.app GS_NO_WEBSERVER=1 npx playwright test deployed-smoke`: passed (template, reload persistence, preview, web export).
+- Demo scenes recorded with `node scripts/demo/record.mjs`; video rendered with `npx hyperframes render` (1920x1080, 30 fps, 147 s).
 
 ## Fixed in this session
 
-- Hosted plans failed: empty `oneOf` in the plan schema, flattened commands, missing element properties and defaults, cards created after the buttons that link to them. Details are in `docs/KIRO-USAGE.md` 4.5.1.
-- CI: top-bar overflow at 390 px on Linux, two flaky unit tests (fake timers starving fake-indexeddb, a shared Stack id), three racy e2e tests, two Windows-only test failures.
-- The reason a dry-run step failed is now shown under the step. System fonts replace the unloaded `Inter`. The brand adds a mono mark, a light wordmark and a stacked lockup. The `#/design` gallery is off the nav.
+- Ollama returned `{"value": ...}` for every element property because the plan schema left `properties` as an open record. Values are now limited to scalars in the model schema (`packages/ai-providers/src/prompt.ts`, regression test in `prompt.test.ts`). Details: `docs/KIRO-USAGE.md` 4.5.2.
 
 ## Contracts (unchanged)
 
 - `docs/UI_CONTRACT.md` sections 1 to 9. AI plans: 12 allowed command types, 50 steps, 64 kB, applied only after Approve as one `session.restore` with a `Before AI:` checkpoint.
-- IndexedDB `ghoststack` v2. Env: `GS_PORT`, `GS_BROWSERS`, `GS_NO_WEBSERVER`, and for the live spec only `OPENROUTER_KEY` and an optional `OPENROUTER_MODEL` in a git-ignored `.env`.
+- IndexedDB `ghoststack` v2. Env: `GS_PORT`, `GS_BROWSERS`, `GS_NO_WEBSERVER`, `GS_DEPLOY_URL` (smoke test), `OPENROUTER_KEY` and `OLLAMA_MODEL` (live specs only).
 
 ## Known gaps
 
-- Ollama is not verified live. Some versions may reject the `format` schema.
 - No desktop MCP client (Kiro or Claude) was used. The SDK stdio client is the verified path.
-- The layer panel and visual regression baselines were cut. A real crash test was replaced by the seeded-checkpoint flow (documented).
+- Small local models often write plans the checker rejects. The gate stops them.
+- The layer panel and visual regression baselines were cut. A real crash test was replaced by the seeded-checkpoint flow.
 - Duplicate and paste do not copy behaviors. Deleting an asset cannot be undone for its bytes.
-- Undo history does not survive a trip to the preview route (a new session opens on return).
+- Undo history does not survive a trip to the preview route.
+- Task checkboxes in the M2.x Kiro specs were not kept current; code, tests and handoffs are the record.
+- Custom agents are defined in `.kiro/agents/` but were not run in a recorded session.
+- Old local branches `feature/m3-behavior`, `feature/m3-commands-history`, `feature/m3-persistence` and their worktrees in `~/Development/GhostStack-wt/` are from the earlier build, unmerged, and were left untouched.
 - CI warns that `actions/checkout` and `actions/setup-node` v4 run on a deprecated Node 20.
 
-## Moving to Linux
+## Moving to another machine
 
-- Everything needed is in git: `.nvmrc` (Node 22), `engines` in `package.json`, `.gitattributes` (LF for all text), and a lockfile that already includes the Linux native bindings. CI proves a clean `npm ci` on Ubuntu.
-- After cloning: `nvm use`, `npm ci`, `npx playwright install --with-deps chromium firefox webkit`.
-- Recreate `.env` by hand with `OPENROUTER_KEY=...`. It is git-ignored and was not pushed.
-- Stacks made on Windows live in that browser's IndexedDB. Export them as `.gsp` to carry them over.
-- Kiro hooks run `node .kiro/hooks/*.mjs` and are path-portable. `.kiro/evidence/hooks-GhostStack.jsonl` holds Windows paths from past sessions; that is history and is fine to keep.
-- Run e2e against a dev server you start: `GS_PORT=5173 npm run dev`, then `GS_PORT=5173 GS_NO_WEBSERVER=1 npx playwright test`.
-
-## Next (M4)
-
-See `docs/MILESTONE.md` section 6: deploy `apps/web/dist` to a static host and verify it, write and record the demo (under three minutes), and submit. Optional: a live Ollama run, bump the CI action versions.
+- `nvm use`, `npm ci`, `npx playwright install --with-deps chromium`. Recreate `.env` by hand if you run the live OpenRouter spec. Stacks live in each browser's IndexedDB: carry them with Export .gsp.
+- Ollama on Linux: `OLLAMA_ORIGINS="http://127.0.0.1:5173" ollama serve`.

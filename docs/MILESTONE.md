@@ -1,10 +1,10 @@
 
 # Milestones — GhostStack
 
-> **Current milestone:** M4 (Release and Demo). M2.1 to M2.8 and M3 done on `main` 2026-11-27, except a live Ollama run.  
+> **Current milestone:** M4 (Release and Demo). M0 to M3 are done and verified on `main`. The app is deployed. Left for the owner: upload the demo video to YouTube and submit the Devpost form.  
 > **Overall status:** The editor, preview, both exports, templates, lists, the AI workflow (demo, OpenAI-compatible, Ollama adapters) and the MCP bridge are on `main`, with CI green. A hosted provider and an MCP client were verified live. Next: deployment, demo video and submission.  
 > **Deadline:** December 4, 2026 — 2:00 PM Pacific  
-> **Last updated:** November 27, 2026  
+> **Last updated:** November 29, 2026  
 > **Repository:** `edgiaxel/GhostStack`
 
 ---
@@ -152,7 +152,7 @@ Start a new session. As orchestrator, lock the shared contract on `main` for the
 | M2.7 | Behavior Breadth and UX | Both MVP demos buildable | Nov 28–30 | Done (2026-11-27) | Lists work in runtime, editors and both exports; U14 closed |
 | M2.8 | Quality | Safe to ship | Nov 28–Dec 2 (rolling) | Partial: CI file, a11y scan, split bundle and bundle budget done; CI not run on a runner, Firefox and WebKit not run | CI green, split bundle, a11y scan, three browsers |
 | M3 | AI Integration & Quality | Integrated AI workflow and verified MVP | Dec 2–3 (re-cut Dec 1) | M3.0 to M3.5 merged on `main` 2026-11-27; M3.6 manual verification with real providers open | AI plan, approval, execution, rollback, and regression tests pass |
-| M4 | Release & Demo | Public working application and hackathon submission | Dec 3–4 (before 2:00 PM PT) | Pending | Deployment, documentation, video, and submission complete |
+| M4 | Release & Demo | Public working application and hackathon submission | Dec 3–4 (before 2:00 PM PT) | In progress (2026-11-29): deployed at https://ghoststack-tau.vercel.app, README, submission text, demo video rendered; YouTube upload and Devpost submit open (owner) | Deployment, documentation, video, and submission complete |
 
 Dates are targets, not promises. If a milestone slips, remove lower-priority scope before compressing validation and release testing.
 
@@ -426,7 +426,7 @@ See "Current Milestone Target" at the top of this file. Closes U5, U6, U16. Depe
 
 **Outcome:** The validated AI workflow is integrated into the working editor.
 
-**Plan status:** Implemented and verified on `main` 2026-11-27. Only the live Ollama run is open.
+**Plan status:** Implemented and verified on `main` 2026-11-27. The live Ollama run passed on 2026-11-29 (`gemma3:4b`).
 
 **M3 status tracker (updated 2026-11-27; the repository outranks this table):**
 
@@ -434,11 +434,11 @@ See "Current Milestone Target" at the top of this file. Closes U5, U6, U16. Depe
 |---|---|---|---|
 | M3.0 Contract lock | Done | `shared-contracts/src/ai.ts`, UI_CONTRACT section 9, briefs in `docs/handoffs/m3/` | None |
 | M3.1 AI core | Done | `packages/ai-core`, 129 tests plus properties; `docs/handoffs/m3/m3-1-result.md` | None |
-| M3.2 Providers | Done; hosted verified live | `packages/ai-providers`; `m3-2-result.md`; `tests/e2e/m3-live-openrouter.spec.ts` (OpenRouter, 2026-11-27) | Live Ollama run (owner) |
+| M3.2 Providers | Done; hosted and Ollama verified live | `packages/ai-providers`; `m3-2-result.md`; `tests/e2e/m3-live-openrouter.spec.ts` (OpenRouter, 2026-11-27) | None |
 | M3.3 AI panel UI | Done | `features/ai`, `tests/e2e/m3-ai.spec.ts` (13 pass); `m3-3-result.md` | Remote consent dialog has a component test only |
 | M3.4 Integration | Done | Wiring in `features/workspace/AIDock.tsx`; full gate and e2e (85 passed, 2 skipped) | None |
 | M3.5 MCP | Done, spike passed | `packages/mcp-server`, `features/ai/bridge`, `docs/MCP.md`; the SDK stdio client builds and exports an app (`tests/e2e/m3-mcp-build-app.spec.ts`) | Optional: a desktop MCP client for the demo video |
-| M3.6 Hardening | Done except live Ollama | Offline critical journey, live hosted provider, MCP app build, Firefox and WebKit, security sweep, CI green on GitHub | Live Ollama run (owner) |
+| M3.6 Hardening | Done | Offline critical journey, live hosted provider, MCP app build, live Ollama, Firefox and WebKit, security sweep, CI green on GitHub | None |
 
 Packages on `main`: `behavior`, `domain`, `player`, `project-format`, `shared-contracts`, `storage`. `ai-core`, `ai-providers` and `mcp-server` now exist.
 
@@ -564,7 +564,7 @@ Central files stay orchestrator-only (see `docs/UI_CONTRACT.md` section 1): shar
 
 - [x] Provider failures, rate-limit and quota errors, invalid AI output, transaction failure injection, rollback and recovery, offline mode (demo adapter works with the network disabled), `.gsp` round trips after AI changes, behavior AST round trips (`parse(print(x)) = x`), preview and export parity, the complete critical journey (create, ask AI, approve, preview, export, import). Offline demo journey and `.gsp` round trip after an AI change: `tests/e2e/m3-critical-journey.spec.ts`.
 - [x] Security review by `reviewer`: key handling grep (`apiKey` never in storage, logs or fixtures), prompt-injection cases, MCP origin and token, no `eval` or `new Function` (the write-guard hook enforces it), dependency audit (`npm audit`) after D2. Done by the orchestrator on 2026-11-27 (greps clean, `npm audit` 0 vulnerabilities, MCP binds 127.0.0.1).
-- [ ] Manual verification record (commands, versions, date): Ollama with a real local model, one real hosted OpenAI-compatible provider (D4), and a real MCP client. These need the owner's machine and key; they are not claimed until run. Partial (2026-11-27): hosted provider passed (OpenRouter, `openai/gpt-4o-mini`, `tests/e2e/m3-live-openrouter.spec.ts`); MCP passed with the SDK stdio client building and exporting an app (`tests/e2e/m3-mcp-build-app.spec.ts`). Ollama not run: not installed on the build machine.
+- [x] Manual verification record (commands, versions, date): Ollama with a real local model, one real hosted OpenAI-compatible provider (D4), and a real MCP client. These need the owner's machine and key; they are not claimed until run. Partial (2026-11-27): hosted provider passed (OpenRouter, `openai/gpt-4o-mini`, `tests/e2e/m3-live-openrouter.spec.ts`); MCP passed with the SDK stdio client building and exporting an app (`tests/e2e/m3-mcp-build-app.spec.ts`). Ollama run 2026-11-29 (Ollama 0.34.1, RTX 3050 6 GB): `OLLAMA_MODEL=gemma3:4b GS_NO_WEBSERVER=1 npx playwright test m3-live-ollama` passed (plan, review, approve, preview, undo). The first runs failed because Ollama turned the open `additionalProperties: {}` in the plan schema into any-JSON, so models wrapped values as `{"value": ...}`. Fixed by limiting element property values to scalars in the model schema (`packages/ai-providers/src/prompt.ts`, regression test in `prompt.test.ts`). `qwen2.5:3b` then produced a plan with an unknown state variable; the dry run rejected it and the project stayed untouched.
 - [x] CI: add the new packages to typecheck, lint and test; run the workflow on a GitHub runner at least once (open since M2.8). Green on a GitHub runner on 2026-11-27.
 - [x] Update `docs/KIRO-USAGE.md`, `docs/CHANGELOG.md`, `HANDOFF.md`, `docs/ARCHITECTURE.md` (T-013 result, section 14 risk rows) and the risk table below.
 
@@ -607,7 +607,7 @@ If M3.0 can be done before Dec 2 (the M2.x chunks are merged and the gate is gre
 
 **Exit criteria:**
 - [x] At least one real provider can complete the AI workflow. OpenRouter, 2026-11-27.
-- [ ] Local Ollama integration works. Not verified live: adapter tested against a mock server only. Owner action (install Ollama and one model).
+- [x] Local Ollama integration works. Verified live on 2026-11-29 with `gemma3:4b` (see M3.6).
 - [x] Offline demo workflow works.
 - [x] MCP integration is demonstrable through the validated transport.
 - [x] AI operations cannot bypass approval.
@@ -628,49 +628,49 @@ If M3.0 can be done before Dec 2 (the M2.x chunks are merged and the gate is gre
 **Category (decided 2026-11-26): Resurrection.** The story to tell: HyperCard (cards, stacks, scripts that ordinary people could write) was a beloved tool that no longer runs on modern systems. GhostStack brings the idea back as a local-first browser editor with a safe behavior language (blocks and GhostScript over one AST), portable `.gsp` files, standalone export, and optional AI whose changes are reviewed before they apply. The video and write-up must show what was dead, what is new, and that it works.
 
 **Early items (do not wait for Dec 3)**
-- [ ] Keep `docs/KIRO-USAGE.md` current as work happens (specs, hooks, steering, PBT evidence, screenshots of the Kiro IDE flow). Judges grade how effectively Kiro was used.
+- [x] Keep `docs/KIRO-USAGE.md` current as work happens (specs, hooks, steering, PBT evidence, screenshots of the Kiro IDE flow). Judges grade how effectively Kiro was used.
 - [x] Push `main` to the public repository once the owner approves. Confirm the license shows in the repository About section and `.kiro/` is committed. Public, Apache-2.0 shown, `.kiro/` committed (checked 2026-11-27).
 - [ ] Decide whether to also publish a blog post and a social post (`#KiroweenHackathon26` at the start) for the bonus prizes.
 
 #### Release preparation
 
-- [ ] Freeze new feature development.
-- [ ] Resolve critical bugs.
-- [ ] Verify production build.
-- [ ] Deploy the browser application.
-- [ ] Verify the public application URL.
-- [ ] Verify project creation and export on the deployed build.
+- [x] Freeze new feature development.
+- [x] Resolve critical bugs.
+- [x] Verify production build.
+- [x] Deploy the browser application. Vercel, https://ghoststack-tau.vercel.app (2026-11-29).
+- [x] Verify the public application URL.
+- [x] Verify project creation and export on the deployed build. `tests/e2e/deployed-smoke.spec.ts` passed against the live URL.
 - [x] Verify no secrets are included in source or build artifacts. Source and `apps/web/dist` scanned 2026-11-27.
 - [x] Prepare README.
 - [x] Prepare installation and usage instructions.
 - [x] Include open-source license.
 - [x] Verify `.kiro/` is included in the public repository.
 - [x] Document AI integrations and limitations. README and `docs/MCP.md`.
-- [ ] Document how Kiro was used (`docs/KIRO-USAGE.md`, summarised in the submission form).
+- [x] Document how Kiro was used (`docs/KIRO-USAGE.md`, summarised in the submission form).
 - [ ] Verify all submission requirements.
 
 #### Presentation
 
-- [ ] Prepare a concise demonstration script.
-- [ ] Record a public YouTube video under three minutes.
-- [ ] Show the core editor workflow.
-- [ ] Show a working behavior interaction.
-- [ ] Show AI planning and approval.
-- [ ] Show rollback or recovery.
-- [ ] Show standalone application export.
-- [ ] Explain why GhostStack is a resurrection of HyperCard's philosophy.
-- [ ] Submit the public project description.
+- [x] Prepare a concise demonstration script.
+- [ ] Record a public YouTube video under three minutes. The silent 2:27 cut is rendered (`demo-video/`, `out/demo/ghoststack-demo.mp4`); the voiceover script is in `docs/DEMO-SCRIPT.md`. Owner: record the voiceover and upload.
+- [x] Show the core editor workflow.
+- [x] Show a working behavior interaction.
+- [x] Show AI planning and approval.
+- [x] Show rollback or recovery.
+- [x] Show standalone application export.
+- [x] Explain why GhostStack is a resurrection of HyperCard's philosophy.
+- [ ] Submit the public project description. Text ready in `docs/SUBMISSION.md`.
 - [ ] Submit the working application URL.
 - [ ] Submit the repository URL.
 - [ ] Submit the demo video URL.
 - [ ] Complete optional social/blog bonus submissions if time permits.
 
 **Exit criteria:**
-- [ ] Application is publicly accessible.
-- [ ] Repository is public and includes source, license, assets, instructions, and `.kiro/`.
+- [x] Application is publicly accessible.
+- [x] Repository is public and includes source, license, assets, instructions, and `.kiro/`.
 - [ ] Demo video is public and within the time limit.
-- [ ] English project description is complete.
-- [ ] Kiro usage is documented.
+- [x] English project description is complete.
+- [x] Kiro usage is documented.
 - [ ] Submission is completed before the deadline.
 
 **Issues:** Draft only.
@@ -722,7 +722,7 @@ Do not create a separate frontend-only milestone followed by a backend-only mile
 
 ### Current issue
 
-M4: Release and Demo. M2.1 to M2.8 and M3 are done and verified on `main` (2026-11-27). The only open M3 item is a live Ollama run.
+M4: Release and Demo. M2.1 to M2.8 and M3 are done and verified on `main` (2026-11-27). M3 is closed: the live Ollama run passed on 2026-11-29.
 
 ### Why this is next
 
@@ -736,7 +736,7 @@ The product is feature complete for the MVP. What is left is what judges see: a 
 
 ### Blockers
 
-- None for M4. Ollama live verification needs Ollama and one model on the owner's machine.
+- None. The owner must upload the video to YouTube and press Submit on Devpost.
 
 ---
 
@@ -746,7 +746,7 @@ The product is feature complete for the MVP. What is left is what judges see: a 
 2. Write the demo script around the Resurrection story: build a quiz from a template, add a behavior, ask the AI for a card, review and approve, revert, export the web app and open it.
 3. Record the video (under three minutes) and publish it on YouTube.
 4. Fill the submission: description, app URL, repository URL, video URL, Kiro usage summary from `docs/KIRO-USAGE.md`.
-5. Optional, owner: run Ollama once and record it; update `actions/checkout` and `actions/setup-node` past v4 (Node 20 deprecation notice in CI).
+5. Optional, owner: update `actions/checkout` and `actions/setup-node` past v4 (Node 20 deprecation notice in CI).
 
 ---
 
@@ -761,9 +761,9 @@ The product is feature complete for the MVP. What is left is what judges see: a 
 | `.gsp` archive implementation | Medium | Validate ZIP round-trip | Closed: round trips in unit, property and e2e tests |
 | Behavior editor complexity | High | Establish AST contract before UI parallelization | Closed: blocks and GhostScript over one AST, round-trip property |
 | P0 scope size | High | Protect core creation workflow and enforce scope cuts | Closed for MVP: layer panel and visual baselines cut |
-| Deadline compression (8 days, M2.1 to M2.8 plus M3 plus M4) | High | Follow the cut order in section 2; hold the Dec 1 checkpoint; start M4 by Dec 3 | M2.x and M3 done Nov 27; M4 remains |
+| Deadline compression (8 days, M2.1 to M2.8 plus M3 plus M4) | High | Follow the cut order in section 2; hold the Dec 1 checkpoint; start M4 by Dec 3 | M2.x and M3 done Nov 27; M4 deployed Nov 29; video upload and submit remain |
 | AI features (F-009 to F-011, PRD P0) not built | High | Detailed plan in section 3 (M3); owner answers D1 to D6 at the Dec 1 checkpoint | Closed: built and verified |
-| Browser CORS for hosted and Ollama endpoints | High | Mock-server tests in CI; manual run with a real endpoint in M3.6; document `OLLAMA_ORIGINS` | Hosted closed; Ollama open (owner run, `OLLAMA_ORIGINS`) |
+| Browser CORS for hosted and Ollama endpoints | High | Mock-server tests in CI; manual run with a real endpoint in M3.6; document `OLLAMA_ORIGINS` | Closed: hosted (OpenRouter) and local Ollama verified live |
 | Model returns invalid or hostile plans | High | Zod parse, command allowlist, dry-run on a copy, approval gate, property tests | Closed: schema, allowlist, dry run, approval; live run found and fixed three output gaps |
 | API key leakage | High | Memory-only key, e2e check of IndexedDB, `.gsp` and exports, error-message tests | Closed: e2e checks storage, `.gsp`, exports; dist scanned |
 | List model changes the behavior contract | High | Lock in the orchestrator prep; keep the AST closed and safe; property tests | Closed: locked in M2.x prep, property tests |

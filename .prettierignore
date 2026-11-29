@@ -10,3 +10,7 @@ AGENTS.md
 README.md
 LICENSE
 apps/web/public/player.standalone.js
+demo-video/.hyperframes/
+demo-video/CLAUDE.md
+demo-video/AGENTS.md
+out/

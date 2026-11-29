@@ -79,7 +79,7 @@ Create the minimum application foundation, then build the core creation workflow
 | End-to-end testing | Playwright | Browser workflow verification | Approved |
 | Property-based testing | fast-check | AST, archive, and transaction invariants | Approved |
 | CI | GitHub Actions | Automated checks | Approved |
-| Hosting | Static web hosting | Public browser application | Approved; provider open |
+| Hosting | Vercel static hosting | Public browser application | Decided 2026-11-29: Vercel, `vercel.json`, https://ghoststack-tau.vercel.app |
 
 ### 2.1 Runtime and package management
 
@@ -1105,7 +1105,7 @@ The web application should produce static build output suitable for static hosti
 
 Recommendation: use a static hosting platform that supports GitHub integration and preview deployments.
 
-Vercel is a candidate, but deployment provider selection remains open until the first working build.
+Decision (2026-11-29): Vercel. `vercel.json` runs `npm ci` and `npm run build` and serves `apps/web/dist`. The app is static and uses a hash router, so no rewrites or environment variables are needed. The deployed build is checked by `tests/e2e/deployed-smoke.spec.ts` (`GS_DEPLOY_URL=<url> GS_NO_WEBSERVER=1 npx playwright test deployed-smoke`).
 
 ### Environment configuration
 

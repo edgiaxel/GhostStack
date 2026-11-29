@@ -1,3 +1,26 @@
+Kiroween 2026
+Build something wicked and git commit to the darkness.
+Start project
+Find teammates
+Import from portfolio
+Who can participate
+Above legal age of majority in country of residence
+Specific countries/territories excluded 
+View full rules
+5 more days to deadline
+View schedule
+
+Deadline
+
+Dec 5, 2026 @ 5:00am GMT+7 
+Online
+Public
+$100,000 in cash	20392 participants
+Kiro
+Devpost icon rgb30px
+Managed by Devpost
+Beginner Friendly Machine Learning/AI Open Ended
+
 🎃 Kiroween 2026 is open for hacking👻
 
 Kiro’s annual Halloween-themed hackathon has returned, and building starts now. Last year, thousands of developers used Kiro to bring dead tech back to life, stitch together unexpected technologies, and create hauntingly good experiences. This year, it’s your turn.
@@ -11,11 +34,12 @@ Only new projects are eligible. You must build your project during the Submissio
 Get started
 
 Read the Official Rules. Review them before you start to build.
-Get free Kiro credits. Request 4,000 free Kiro credits on the Resources tab by December 1 at 12:00 pm PT. Find details on the Resources tab.
 Join the Kiro Discord. Get help from the Kiro team, Kiro ambassadors, and other participants in #kiroween-hackathon. You’ll also find biweekly office hours and other live events to help you along the way.
 Find your teammates. Browse the Participants tab (optional). Teams can have up to three members.
 Join the Devpost Build Session on November 11 at 10:00 AM PT. Sign up here.
 Start your submission early. Click “Enter a Submission” and save drafts as often as you like.
+Need Kiro credits to build your project? Registered participants can request them for the Submission Period. Details are on the Resources tab.
+
 Requirements
 What to Build
 Entrants must build a working software application that uses Kiro (IDE, CLI, Web, and/or Kiro Crew) and submit it into one of the following categories:
@@ -139,6 +163,47 @@ Hackathon Winner
  level 1
 
 Generalist
+Judges
+Sameer Ali
+Sameer Ali
+Creator | coding.kitty
+
+Sergio Rodriguez Inclan 
+Sergio Rodriguez Inclan
+Sr. Cloud Architect, Kiro Ambassador | Jalasoft
+
+Asad Mohiuddin
+Asad Mohiuddin
+AI Executive, Kiro Ambassador | Symmetry Group
+
+Jason Anderson
+Jason Anderson
+VP and Principal Analyst, Application Development and Platforms | Moor Insights & Strategy
+
+Zezhen Xu
+Zezhen Xu
+Software Dev Engineer | Kiro
+
+Massimo Re Ferre
+Massimo Re Ferre
+Sr. Principal Product Manager | Kiro
+
+Floor Mesters
+Floor Mesters
+Sr. Manager, UX | Kiro
+
+Geethanjali Jayakumar Uma
+Geethanjali Jayakumar Uma
+Kiro Specialist TAM | AWS
+
+Dustin Ellis
+Dustin Ellis
+Founder, Kiro Ambassador | Rethrow
+
+Vivek Velso
+Vivek Velso
+CTO, AWS Hero | Genari AI
+
 Judging Criteria
 Potential Impact
 Does the project make a credible case for solving a real problem for a real audience? Does the solution address that problem based on what’s demonstrated? How useful, intuitive, and accessible is it? Would someone actually use this?
@@ -150,8 +215,86 @@ Innovation/Idea
 How creative and novel is the concept, and does the project differ from existing concepts? Are any unusual technologies or public resources (like datasets) leveraged or combined in a unique way?
 Presentation
 Does the video clearly demonstrate the project working end-to-end? Does the pitch communicate what problem is solved, who it’s for, and why it matters? Is the overall presentation easy to follow? Is the presentation creative and memorable?
+🎃 Kiroween 2026 Resources
+Read through the following:
+
+Kiro Guides
+Kiro Documentation
+Connect with the Kiro team and other participants in #kiroween-hackathon on the Kiro Discord.
+
+ 
+
+Kiro access
+
+Kiroween participants can request 4,000 free Kiro credits to use during the Submission Period. ID verification is required to receive credits and to protect against fraudulent requests. Note that you must have a Kiro account in order to request and qualify for credits. Create your account here.
+
+Why we verify IDs
+
+Free credits only work if they reach real builders. In past hackathons, bots and fake accounts aimed to claim credits meant for participants, and AI tools are making that kind of abuse easier.
+
+That’s why we ask everyone who requests credits to complete a quick ID check: a selfie and a photo of a government ID. It’s run by Didit on Devpost’s behalf, and it’s free for you. It helps make sure one real person gets one set of credits.
+
+We know sharing an ID isn’t something anyone enjoys, and we didn’t make this change lightly. If you have questions or concerns, reply to your verification email and we'll do our best to help.
+
+Before you start: make sure the name on your Devpost profile matches your ID exactly. It’s the most common reason checks fail.
+
+Request your Kiro credits here
+
+We review requests and send credits within 48 business hours.
+Request by Tuesday, December 1, 2026 at 12:00 PM PT.
+You need a Kiro account and your Kiro user ID. Here is how to find it.
+Using an AWS account? Here is how to find your AWS account ID.
+Redeem your credits by Friday, December 4, 2026.
+Redeemed credits expire on December 31, 2026 at 11:59 PM PT.
+Please note: This is a one-time grant. No additional credits will be provided. Review the Official Rules for full details.
+
+ 
+
+How do I redeem my Kiro credit code?
+
+DEMO VIDEO: How to Redeem Your Kiro Bonus Credits
+
+Log in to your Kiro account. Then open the Kiro credit code URL to redeem your credits.
+Look for a green message that says “Kiroupon successfully redeemed!”
+Do you see an error instead? The redemption often worked anyway. Log out, wait a few minutes, and log back in. Then check your usage dashboard (step 4) before you contact the hackathon manager.
+Within 1-2 minutes, the credits appear on your usage dashboard. Sign in at https://app.kiro.dev/signin to check. Look for a prefix that includes kiroween.
+Redeem your code by Friday, December 4, 2026. We will not replace expired codes.
+Redeemed credits stay on your account until you use them or until they expire on December 31, 2026 at 11:59 PM PT.
+ 
+
+Live events
+
+Devpost Build Session: Wednesday, November 11, 2026 at 10:00 AM PT. Learn how to get started with Kiro and build for Kiroween. Bring your questions. Sign up here.
+
+Kiro office hours on Kiro Discord: Every other Monday starting at 9:30 AM PT (event link). Get live help from the Kiro team in #kiroween-hackathon.
+
+ 
+
+Social Blitz Prize requirements
+
+Post on any social platform. Share your favorite thing about Kiro and how it changed the way you approached development.
+Use the hashtag #KiroweenHackathon26 at the beginning of your post.
+Post during the Submission Period.
+Add the link to your post on your submission form.
+ 
+
+Bonus Blog Post requirements
+
+Publish a public blog post about Kiro and your project on any third-party blog platform. Mention it is part of the Kiroween 2026 hackathon in the blog.
+Publish it during the Submission Period.
+Add the link to your published blog post on your submission form.
+ 
+
+Get inspired
+
+Kiroween 2025 project gallery: See what last year’s participants brought to life.
+
+ *Updated November 16, 2026, to include residents of Australia.
 
 Kiroween 2026 (the “Hackathon”) Official Rules
+ 
+
+Rules translations: Bahasa Indonesia
 
 NO PURCHASE OR PAYMENT NECESSARY TO ENTER OR WIN. A PURCHASE OR PAYMENT WILL NOT INCREASE YOUR CHANCES OF WINNING. 
 
@@ -191,7 +334,7 @@ An Eligible Individual may join more than one Team or Organization and an Eligib
 
 The Hackathon IS NOT open to: 
 
-Individuals who are residents of, or Organizations domiciled in, a country, state, province or territory where the laws of the United States or local law prohibits participating or receiving a prize in the Hackathon (including, but not limited to the province of Quebec, Argentina, Australia, Brazil, Italy, Philippines, Russia, Cuba, Iran, North Korea, Syria, Belarus, the region of Crimea, the so-called Donetsk People’s Republic region (DNR), the so-called Luhansk People’s Republic region (LNR), the United Arab Emirates and any other country which is comprehensively sanctioned by the U.S. Treasury’s Office of Foreign Assets Control) 
+Individuals who are residents of, or Organizations domiciled in, a country, state, province or territory where the laws of the United States or local law prohibits participating or receiving a prize in the Hackathon (including, but not limited to the province of Quebec, Argentina, Brazil, Italy, Philippines, Russia, Cuba, Iran, North Korea, Syria, Belarus, the region of Crimea, the so-called Donetsk People’s Republic region (DNR), the so-called Luhansk People’s Republic region (LNR), the United Arab Emirates and any other country which is comprehensively sanctioned by the U.S. Treasury’s Office of Foreign Assets Control) 
 Organizations involved with the design, production, paid promotion, execution, or distribution of the Hackathon, including the Sponsor and Administrator (“Promotional Entities”).
 Employees, representatives and agents** of such Promotion Entities, and all members of their immediate family or household*
 Any other individual involved with the design, production, promotion, execution, or distribution of the Hackathon, and each member of their immediate family or household*
@@ -591,3 +734,129 @@ Please review the Devpost Terms of Service at https://info.devpost.com/terms for
 Information collected from Entrants is subject to Devpost’s Privacy Policy, which is available at https://info.devpost.com/privacy.
 
 For questions, send an email to support@devpost.com.
+
+ Back to all updates
+
+3 days ago
+
+How to make your project stand out from the graveyard 🪦
+You have a project taking shape. Now let's make sure judges see how good it is.
+
+👻 What the judges want
+Vivek Velso, CTO and AWS Hero | Genari AI
+"As a judge, I look for something that solves a real problem and makes me think, ‘I wouldn’t have imagined building this before Kiro.’"
+Floor Mesters, Sr. Manager, UX | Kiro
+"Scare me, then make it easy. I want an interface with a little mischief in it, like a ghost that guides me or an error message that makes me laugh. If I smile and still know what to tap next, you’ve won me over."
+Sameer Ali, Creator | coding.kitty
+"What excites me most is seeing builders create things that outlive the hackathon, such as open-source tools, resources for learners, or apps that help a specific community. If your project makes someone else's life easier, you're already on the right track."
+ 
+📣 Make Kiro impossible to miss
+Judges should never have to hunt for proof that you used Kiro.
+
+Name the Kiro features you used in your project description.
+Add Kiro to your "Built With" section.
+Show Kiro in your demo video. Show a spec, a hook, or your steering docs on screen.
+Keep the /.kiro directory at the root of your public repo. Do not add it to .gitignore.
+ 
+🔑 Hide your API keys
+Your repo must be public. Never put API keys in your code. Use environment variables or a .env file listed in .gitignore. Check your repo before you submit.
+
+ 
+🎬 Make a short, sharp demo video
+Your video must be under three minutes and public on YouTube. Judges watch a lot of videos. A focused one helps your project land.
+Plan the video before you record. Write a short script.
+Show the project working in the first 10 to 15 seconds.
+Start already logged in. Do not film sign-up or setup.
+Cut all load times and waiting.
+Do not type live. Paste in long text, or cut to the result.
+Show one strong example. You do not need to repeat a feature.
+Use jump cuts to remove pauses and "ums."
+Record in short clips so you can redo one part.
+Use on-screen text to make a point fast.
+Save your team story for the written description.
+Do not use music or trademarks you do not have rights to.
+ 
+✅ The 30-second test
+Look at your project page. Could a stranger understand what it does, who it is for, and why it matters in 30 seconds? If not, rewrite your description.
+
+ 
+⏰ Last call for credits
+Kiro credit requests close Tue, Dec 1 at 12:00 PM PT. Request yours on the Credits tab. Requests may move a little slower this week because of the US Thanksgiving holiday, so send yours in soon. Credit FAQs are on the Credits tab too.
+
+The deadline is Fri, Dec 4 at 2:00 PM PT. Happy Thanksgiving to those celebrating, and happy building! 🦃👻
+
+
+ Back to all updates
+
+6 days ago
+
+Meet the Kiroween judges 👻
+The judges are ready to see what you build. Here are a few of them, and what they hope to find in your project.
+
+Geethanjali Jayakumar Uma, Kiro Specialist TAM | AWS
+"Bring me something wickedly creative that actually works. Show me how you used specs, steering and hooks to get there, not just the final result. Bonus points if Kiro surprised you along the way."
+
+Sergio Rodriguez Inclan, Sr. Cloud Architect and Kiro Ambassador | Jalasoft
+"Great projects don’t need to be overcomplicated, I love seeing simple, focused solutions that tackle a real problem. A clean interface and an intuitive user experience are what take a good idea to the next level. Looking forward to seeing what everyone builds!"
+
+Dustin Ellis, Founder and Kiro Ambassador | Rethrow
+"I’m really excited to see what everyone creates with Kiro this year and serve as one of the Kiro Ambassador judges. From the judging criteria, I’m particularly paying attention to two domains: technological implementation and presentation. Builders should use this as an opportunity to learn and be curious, demonstrating a breadth of knowledge across the Kiro surfaces and capabilities. They should also have a strong demo video that articulates the problem, and a functioning solution that solves the problem. Happy building!"
+
+🎯 How judges will score your project
+Projects that pass Stage One are scored on five equally weighted criteria:
+
+Potential Impact: Does it solve a real problem for a real audience?
+Technological Implementation: How well does it use Kiro? Is there a thoughtful AI development strategy?
+Design: Is it a complete, polished product, not just a proof of concept?
+Innovation/Idea: Is the idea creative and new?
+Presentation: Does your video show the project working end to end, with a clear pitch?
+Read the full criteria in the Official Rules. Want more insight into how judges think? Read Devpost's judging tips article.
+
+The deadline is Fri, Dec 4 at 2:00 PM PT. 
+
+Need Kiro credits? Requests may move a little slower this week because of the US Thanksgiving holiday. Request yours from the Credits tab. Credit FAQs are on the Credits tab too.
+
+Best of luck! 🎃
+
+
+Question	Answer
+Do I need to pay for Kiro?	
+No. You can request 4,000 free Kiro credits. Request them on the Resources tab by December 1 at 12:00 PM PT. We review requests and send credits within 48 business hours.
+
+How do I redeem my Kiro credits?	
+Create a Kiro account if you do not have one. Do this before you open the redemption URL.
+Log in to your Kiro account. Then open the URL to redeem your credits.
+Look for a green message that says “Kiroupon successfully redeemed!”
+Do you see an error instead? The redemption often worked anyway. Log out, wait a few minutes, and log back in. Then check your usage dashboard (step 4) before you contact us.
+Within 1-2 minutes, the credits appear on your usage dashboard at kiro.dev/account/usage 
+Redeem your code by Friday, December 4, 2026. We cannot replace expired codes.
+Redeemed credits stay on your account until you use them or until they expire on December 31, 2026 at 11:59 PM PT.
+Do I have to use Kiro?	
+Yes. Your project must be a working software application that uses Kiro (vibe coding, agent hooks, steering docs, MCP, or specs). Your repo must also contain the /.kiro directory at the root.
+
+Can I use a project I started before October 30?	
+No. Only new projects created during the Submission Period are eligible. This includes projects from Kiroween 2025.
+
+Can I use open source libraries or code?	
+Yes, if you follow their licenses. Your project must build on and enhance them. Your submission must be your own original work. See “Intellectual Property” in the Official Rules.
+
+How big can my team be?	
+Up to 3 people. One person (the Representative) submits for the team.
+
+Can I submit to more than one category?	
+No. Each project goes into one category. You can also apply for any bonus prizes you qualify for.
+
+Does my code repository need to be public?	
+Yes. It must be a public GitHub repository. We do not accept GitLab or Bitbucket. It needs an open source license visible in the About section. It must include the /.kiro directory. Do not add /.kiro to your .gitignore.
+
+Does my project need to be live?	
+You must provide a URL to your working application. If judges need to log in, add test credentials and instructions to the submission form. Only judges can see this field.
+
+How long should my video be?	
+Under three minutes. Judges are not required to watch beyond three minutes. Upload it to YouTube and make it public.
+
+Can my project win more than one prize?	
+Yes. A project can win one Overall Prize or one Category Prize, not both. It can also win any number of Bonus Prizes.
+
+Can I edit my submission after the deadline?	
+No. Save drafts and submit before December 4, 2026 at 2:00 PM PT.
