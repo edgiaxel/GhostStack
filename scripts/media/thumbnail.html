@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        font-family: Inter, 'Noto Sans', 'DejaVu Sans', sans-serif;
+        color: #f4f1ff;
+        background: radial-gradient(900px 600px at 78% 45%, #3a2470 0%, #0d0b16 70%);
+      }
+      .wrap {
+        position: absolute;
+        left: 64px;
+        top: 0;
+        bottom: 0;
+        width: 640px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .mark {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 22px;
+      }
+      h1 {
+        font-size: 118px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -3px;
+      }
+      h1 b {
+        color: #ff7a1a;
+      }
+      .tag {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.15;
+        margin-top: 26px;
+        color: #f4f1ff;
+      }
+      .tag span {
+        color: #a78bfa;
+      }
+      .row {
+        display: flex;
+        gap: 14px;
+        margin-top: 34px;
+      }
+      .pill {
+        font-size: 28px;
+        font-weight: 700;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid #a78bfa;
+        color: #f4f1ff;
+        background: rgba(167, 139, 250, 0.18);
+      }
+      .pill.o {
+        border-color: #ff7a1a;
+        background: #ff7a1a;
+        color: #0d0b16;
+      }
+      .shot {
+        position: absolute;
+        left: 690px;
+        top: 150px;
+        width: 700px;
+        border-radius: 14px;
+        border: 3px solid #a78bfa;
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.7),
+          0 0 60px rgba(167, 139, 250, 0.35);
+        transform: perspective(1400px) rotateY(-12deg) rotateZ(1.5deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <svg class="mark" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="8" fill="#191724" />
+        <path
+          d="M6 27V14C6 8.48 10.48 4 16 4s10 4.48 10 10v13l-3.33-2.67L19.33 27 16 24.33 12.67 27l-3.34-2.67z"
+          fill="#a78bfa"
+          transform="translate(0 .5)"
+        />
+        <circle cx="12.5" cy="14" r="1.8" fill="#191724" />
+        <circle cx="19.5" cy="14" r="1.8" fill="#191724" />
+      </svg>
+      <h1>Ghost<b>Stack</b></h1>
+      <div class="tag">Build apps from <span>cards</span>.<br />AI asks before it acts.</div>
+      <div class="row">
+        <div class="pill o">Built with Kiro</div>
+        <div class="pill">Kiroween 2026</div>
+      </div>
+    </div>
+    <img class="shot" src="../../docs/screenshots/editor-behaviors.png" />
+  </body>
+</html>

@@ -16,15 +16,15 @@ Deadline: Friday, December 4, 2026, 2:00 PM Pacific. Judges are told to look for
 
 ## Tagline (one line)
 
-HyperCard, resurrected: build small apps from cards in your browser, with optional AI that asks before it changes anything.
+Card-based apps, resurrected: build small apps from cards in your browser, with optional AI that asks before it changes anything.
 
 ## Project description (the 30-second version first)
 
 **What it is.** GhostStack is a card-based app builder that runs in your browser. You make a stack of cards, put buttons, text and inputs on them, give them simple behaviors, and export the result as a standalone web app. Your projects stay on your machine.
 
-**Who it is for.** People who want to make a small, personal tool (a quiz, a recipe box, an inventory, a guide) without a framework, an account or a server. It is also for anyone who remembers HyperCard.
+**Who it is for.** People who want to make a small, personal tool (a quiz, a recipe box, an inventory, a guide) without a framework, an account or a server. It is also for anyone who misses the old card-and-stack way of making software.
 
-**Why it is a resurrection.** HyperCard's idea (cards, stacks, scripts anyone could write) has no modern home. GhostStack rebuilds it with today's tools: a safe behavior language, portable files, and AI that proposes changes you review.
+**Why it is a resurrection.** The classic idea of cards, stacks and scripts anyone could write has no modern home. GhostStack rebuilds it with today's tools: a safe behavior language, portable files, and AI that proposes changes you review.
 
 **What works today**
 
@@ -57,13 +57,13 @@ The repository keeps the evidence in `.kiro/` and in `docs/KIRO-USAGE.md` and `d
 
 Must start with the hashtag and be published during the submission period. Replace the bracket with your own words, the rules ask for original thoughts.
 
-> #KiroweenHackathon26 I rebuilt HyperCard with Kiro. The thing that changed how I work: [your favorite Kiro feature and what it changed, one or two honest sentences]. A hook that blocks secrets before a file is written caught me on day one. App: https://ghoststack-tau.vercel.app Code: https://github.com/edgiaxel/GhostStack
+> #KiroweenHackathon26 I rebuilt the card-and-stack app maker with Kiro. The thing that changed how I work: [your favorite Kiro feature and what it changed, one or two honest sentences]. A hook that blocks secrets before a file is written caught me on day one. App: https://ghoststack-tau.vercel.app Code: https://github.com/edgiaxel/GhostStack
 
 ## Draft: blog post outline (Bonus Blog Prize)
 
 Publish on dev.to, Hashnode or Medium during the submission period. It must say it is written as part of the Kiroween 2026 hackathon.
 
-1. What HyperCard was and why GhostStack exists.
+1. What card-and-stack tools were and why GhostStack exists.
 2. The safe behavior language: blocks and GhostScript over one AST.
 3. Letting AI propose, not apply: dry run, review, approve, one undo step.
 4. How Kiro shaped the build: specs, steering contract, hooks, agents, property tests (use the sections above).
@@ -74,9 +74,9 @@ Publish on dev.to, Hashnode or Medium during the submission period. It must say 
 
 - [x] Public GitHub repository with Apache-2.0 and `.kiro/` committed (not in `.gitignore`).
 - [x] Working app URL, public.
-- [ ] Demo video uploaded to YouTube as Public, under 3 minutes, no copyrighted music.
+- [ ] Demo video uploaded to YouTube as Public, under 3 minutes. The cut is 1:37.9. The music (Pale Winter, OpenTracks) is licensed for this use, with the credit in `docs/YOUTUBE.md`. Use `docs/YOUTUBE.md` for title, description, captions and thumbnail.
 - [ ] Video URL pasted in the Devpost form and in `README.md`.
-- [ ] Voiceover recorded (optional, see `docs/DEMO-SCRIPT.md`).
+- [x] Voiceover recorded and cut (`docs/VO.mp4`), video rendered to `out/demo/ghoststack-demo.mp4`.
 - [ ] Devpost text pasted from this file. Kiro features named in the description.
 - [ ] "Built with" includes Kiro.
 - [ ] Optional: blog post and social post URLs added.

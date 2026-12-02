@@ -1,0 +1,179 @@
+1
+00:00:00,160 --> 00:00:02,520
+Hey, do you remember that anyone used to be
+
+2
+00:00:02,560 --> 00:00:04,760
+able to build a small app out of cards?
+
+3
+00:00:04,800 --> 00:00:06,760
+That idea faded from modern machines.
+
+4
+00:00:06,800 --> 00:00:08,840
+So GhostStack brings it back.
+
+5
+00:00:08,880 --> 00:00:10,560
+This is the live GhostStack app.
+
+6
+00:00:10,800 --> 00:00:13,320
+I pick a template, open the preview, and play.
+
+7
+00:00:13,360 --> 00:00:15,160
+Answer wrong, try again.
+
+8
+00:00:15,200 --> 00:00:16,760
+Answer right, the next card.
+
+9
+00:00:16,800 --> 00:00:18,280
+Each element has behaviors.
+
+10
+00:00:18,320 --> 00:00:19,480
+I edit them as blocks,
+
+11
+00:00:19,520 --> 00:00:21,720
+or as a small script called GhostScript.
+
+12
+00:00:21,760 --> 00:00:23,560
+Both change the same safe tree.
+
+13
+00:00:23,600 --> 00:00:26,040
+No eval, no generated JavaScript.
+
+14
+00:00:26,080 --> 00:00:27,160
+AI is optional.
+
+15
+00:00:27,200 --> 00:00:30,520
+Here, a local model on my PC: Ollama with gemma3.
+
+16
+00:00:30,560 --> 00:00:32,200
+I ask for a result card.
+
+17
+00:00:32,240 --> 00:00:34,660
+The plan is checked on a copy of the project,
+
+18
+00:00:34,700 --> 00:00:36,360
+then shown in plain sentences.
+
+19
+00:00:36,400 --> 00:00:37,860
+Nothing changes until I approve.
+
+20
+00:00:37,900 --> 00:00:39,760
+One approval is one undo step,
+
+21
+00:00:39,800 --> 00:00:40,960
+so I can revert it.
+
+22
+00:00:41,000 --> 00:00:43,480
+Then I export a standalone web app.
+
+23
+00:00:43,520 --> 00:00:48,520
+It opens from a file, with no editor, no server and no AI.
+
+24
+00:00:48,560 --> 00:00:50,200
+Now, how it was built.
+
+25
+00:00:50,240 --> 00:00:52,040
+I built it in the Kiro IDE.
+
+26
+00:00:52,080 --> 00:00:53,920
+The agent works in the repository
+
+27
+00:00:53,960 --> 00:00:56,200
+while hooks and tests check every turn.
+
+28
+00:00:56,240 --> 00:00:58,920
+Eleven specs turn each chunk into requirements,
+
+29
+00:00:58,960 --> 00:00:59,960
+design and tasks.
+
+30
+00:01:00,000 --> 00:01:01,930
+Ten steering files carry the rules,
+
+31
+00:01:01,970 --> 00:01:03,600
+in all four inclusion modes.
+
+32
+00:01:03,650 --> 00:01:06,670
+Four hooks block secrets and eval before they are written,
+
+33
+00:01:06,710 --> 00:01:08,310
+and typecheck after each turn.
+
+34
+00:01:08,350 --> 00:01:11,590
+Three custom agents split the work across git worktrees.
+
+35
+00:01:11,630 --> 00:01:14,630
+Property tests found a card id that broke export,
+
+36
+00:01:14,670 --> 00:01:17,110
+so it is fixed at the domain boundary.
+
+37
+00:01:17,150 --> 00:01:19,910
+And GhostStack has its own MCP server,
+
+38
+00:01:19,950 --> 00:01:21,550
+so an outside agent can propose a
+
+39
+00:01:21,590 --> 00:01:23,590
+change that still waits for my approval.
+
+40
+00:01:23,630 --> 00:01:25,800
+820 unit and property tests,
+
+41
+00:01:25,840 --> 00:01:29,190
+87 browser flows, and zero audit findings.
+
+42
+00:01:29,230 --> 00:01:31,030
+This is GhostStack.
+
+43
+00:01:31,070 --> 00:01:32,890
+Open source, live on the web,
+
+44
+00:01:32,930 --> 00:01:36,150
+and built with Kiro for the Resurrection category.
+
+45
+00:01:36,190 --> 00:01:37,750
+Thank you, and try it now.

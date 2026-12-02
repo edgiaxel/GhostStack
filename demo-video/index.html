@@ -84,7 +84,7 @@
         position: absolute;
         left: 160px;
         right: 160px;
-        bottom: 96px;
+        bottom: 130px;
         padding: 22px 34px;
         background: rgba(13, 11, 22, 0.88);
         border-left: 8px solid var(--orange);
@@ -92,6 +92,25 @@
         font-size: 44px;
         font-weight: 700;
         line-height: 1.25;
+      }
+      .st {
+        position: absolute;
+        left: 200px;
+        right: 200px;
+        bottom: 40px;
+        text-align: center;
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: #fff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      }
+      .st span {
+        background: rgba(13, 11, 22, 0.78);
+        padding: 4px 18px;
+        border-radius: 8px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
       }
       .badge {
         position: absolute;
@@ -190,12 +209,12 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="147"
+      data-duration="97.85"
       data-width="1920"
       data-height="1080"
     >
       <!-- 0 - 4.5 title -->
-      <div id="title" class="full clip" data-start="0" data-duration="4.5" data-track-index="1">
+      <div id="title" class="full clip" data-start="0" data-duration="8.7" data-track-index="1">
         <svg class="mark" viewBox="0 0 32 32">
           <rect width="32" height="32" rx="8" fill="#191724" />
           <path
@@ -208,7 +227,7 @@
         </svg>
         <div class="h1" id="title-h">Ghost<b>Stack</b></div>
         <div class="sub" id="title-s">
-          HyperCard, resurrected. Build small apps from cards. Local-first. Built with Kiro.
+          Card-based apps, resurrected. Build small apps from cards. Local-first. Built with Kiro.
         </div>
       </div>
 
@@ -216,78 +235,78 @@
       <video
         id="v-play"
         class="clip"
-        src="assets/play.mp4"
+        src="assets/play-fit.mp4"
         muted
         playsinline
-        data-start="4.5"
-        data-duration="13.83"
+        data-start="8.7"
+        data-duration="8.1"
         data-track-index="2"
       ></video>
       <video
         id="v-edit"
         class="clip"
-        src="assets/edit.mp4"
+        src="assets/edit-fit.mp4"
         muted
         playsinline
-        data-start="18.33"
-        data-duration="16.06"
+        data-start="16.8"
+        data-duration="9.2"
         data-track-index="2"
       ></video>
       <video
         id="v-ai"
         class="clip"
-        src="assets/ai.mp4"
+        src="assets/ai-fit.mp4"
         muted
         playsinline
-        data-start="34.4"
-        data-duration="29"
+        data-start="26.0"
+        data-duration="14.9"
         data-track-index="2"
       ></video>
       <video
         id="v-export"
         class="clip"
-        src="assets/export.mp4"
+        src="assets/export-fit.mp4"
         muted
         playsinline
-        data-start="63.4"
-        data-duration="13.56"
+        data-start="40.9"
+        data-duration="7.6"
         data-track-index="2"
       ></video>
 
       <!-- captions on the product clips -->
-      <div id="c1" class="cap clip" data-start="4.8" data-duration="4.4" data-track-index="5">
-        Live on Vercel. Start from a template: a branching quiz.
+      <div id="c1" class="cap clip" data-start="8.9" data-duration="3.4" data-track-index="5">
+        Live on the web. Start from a template: a branching quiz.
       </div>
-      <div id="c2" class="cap clip" data-start="9.4" data-duration="8.6" data-track-index="5">
+      <div id="c2" class="cap clip" data-start="12.6" data-duration="4.0" data-track-index="5">
         Play it. Your answer decides the next card.
       </div>
-      <div id="c3" class="cap clip" data-start="18.6" data-duration="6.4" data-track-index="5">
+      <div id="c3" class="cap clip" data-start="17.0" data-duration="3.6" data-track-index="5">
         Edit it. Every element can have behaviors.
       </div>
-      <div id="c4" class="cap clip" data-start="25.2" data-duration="9" data-track-index="5">
+      <div id="c4" class="cap clip" data-start="21.0" data-duration="4.8" data-track-index="5">
         Blocks or GhostScript. One safe AST. No eval.
       </div>
-      <div id="c5" class="cap clip" data-start="34.7" data-duration="13.4" data-track-index="5">
+      <div id="c5" class="cap clip" data-start="26.15" data-duration="6.85" data-track-index="5">
         Ask a local model (Ollama, gemma3:4b). Nothing leaves this PC.
       </div>
-      <div id="b1" class="badge warn clip" data-start="48.4" data-duration="2.3" data-track-index="6">
+      <div id="b1" class="badge warn clip" data-start="33.2" data-duration="1.2" data-track-index="6">
         model thinking, 8x speed
       </div>
-      <div id="c6" class="cap clip" data-start="50.9" data-duration="3.7" data-track-index="5">
+      <div id="c6" class="cap clip" data-start="34.5" data-duration="1.9" data-track-index="5">
         Review the plan. Nothing changes until you approve.
       </div>
-      <div id="c7" class="cap clip" data-start="54.8" data-duration="8.4" data-track-index="5">
+      <div id="c7" class="cap clip" data-start="36.6" data-duration="4.0" data-track-index="5">
         One approval, one undo step. Revert any time.
       </div>
-      <div id="c8" class="cap clip" data-start="63.7" data-duration="6.4" data-track-index="5">
+      <div id="c8" class="cap clip" data-start="41.1" data-duration="3.4" data-track-index="5">
         Export a standalone web app.
       </div>
-      <div id="c9" class="cap clip" data-start="70.3" data-duration="6.4" data-track-index="5">
+      <div id="c9" class="cap clip" data-start="44.8" data-duration="3.5" data-track-index="5">
         It runs from file://. No editor, no server, no AI.
       </div>
 
       <!-- Kiro hero -->
-      <div id="kiro-hero" class="full clip" data-start="77" data-duration="4.5" data-track-index="1">
+      <div id="kiro-hero" class="full clip" data-start="48.5" data-duration="1.8" data-track-index="1">
         <div class="kicker">How it was made</div>
         <div class="h1" id="kiro-h">Built with <b>Kiro</b></div>
         <div class="sub" id="kiro-s">Specs. Steering. Hooks. Custom agents. MCP. Property tests.</div>
@@ -295,22 +314,22 @@
       <video
         id="v-kiro"
         class="clip"
-        src="assets/kiro-ide.mp4"
+        src="assets/kiro-ide-vo.mp4"
         muted
         playsinline
-        data-start="81.5"
-        data-duration="18"
+        data-start="50.3"
+        data-duration="5.9"
         data-track-index="2"
       ></video>
-      <div id="kb" class="badge clip" data-start="81.8" data-duration="17.4" data-track-index="6">
+      <div id="kb" class="badge clip" data-start="50.5" data-duration="5.5" data-track-index="6">
         Kiro IDE
       </div>
-      <div id="kc" class="cap clip" data-start="82.2" data-duration="16.8" data-track-index="5">
-        Kiro IDE working in this repo: the agent, the hooks and the tests.
+      <div id="kc" class="cap clip" data-start="50.7" data-duration="5.1" data-track-index="5">
+        Kiro IDE, working in the GhostStack repository: hooks and specs.
       </div>
 
       <!-- Kiro feature cards, 5 s each, text read from the repository -->
-      <div id="k1" class="card clip" data-start="99.5" data-duration="5" data-track-index="1">
+      <div id="k1" class="card clip" data-start="56.2" data-duration="3.9" data-track-index="1">
         <div class="left">
           <div class="num">01 / 06</div>
           <div class="big">Specs</div>
@@ -323,7 +342,7 @@
           </ul>
         </div>
       </div>
-      <div id="k2" class="card clip" data-start="104.5" data-duration="5" data-track-index="1">
+      <div id="k2" class="card clip" data-start="60.1" data-duration="3.55" data-track-index="1">
         <div class="left">
           <div class="num">02 / 06</div>
           <div class="big">Steer&shy;ing</div>
@@ -336,7 +355,7 @@
           </ul>
         </div>
       </div>
-      <div id="k3" class="card clip" data-start="109.5" data-duration="5" data-track-index="1">
+      <div id="k3" class="card clip" data-start="63.65" data-duration="4.75" data-track-index="1">
         <div class="left">
           <div class="num">03 / 06</div>
           <div class="big">Hooks</div>
@@ -349,7 +368,7 @@
           </ul>
         </div>
       </div>
-      <div id="k4" class="card clip" data-start="114.5" data-duration="5" data-track-index="1">
+      <div id="k4" class="card clip" data-start="68.4" data-duration="3.1" data-track-index="1">
         <div class="left">
           <div class="num">04 / 06</div>
           <div class="big">Custom agents</div>
@@ -362,7 +381,7 @@
           </ul>
         </div>
       </div>
-      <div id="k5" class="card clip" data-start="119.5" data-duration="5" data-track-index="1">
+      <div id="k5" class="card clip" data-start="71.5" data-duration="5.65" data-track-index="1">
         <div class="left">
           <div class="num">05 / 06</div>
           <div class="big">Property tests</div>
@@ -375,7 +394,7 @@
           </ul>
         </div>
       </div>
-      <div id="k6" class="card clip" data-start="124.5" data-duration="5" data-track-index="1">
+      <div id="k6" class="card clip" data-start="77.15" data-duration="6.4" data-track-index="1">
         <div class="left">
           <div class="num">06 / 06</div>
           <div class="big">MCP</div>
@@ -390,7 +409,7 @@
       </div>
 
       <!-- numbers -->
-      <div id="stats" class="full clip" data-start="129.5" data-duration="5.5" data-track-index="1">
+      <div id="stats" class="full clip" data-start="83.55" data-duration="5.55" data-track-index="1">
         <div class="kicker">Checked, not claimed</div>
         <div class="stats">
           <div class="stat">
@@ -413,7 +432,7 @@
       </div>
 
       <!-- outro -->
-      <div id="outro" class="full clip" data-start="135" data-duration="12" data-track-index="1">
+      <div id="outro" class="full clip" data-start="89.1" data-duration="8.75" data-track-index="1">
         <svg class="mark" viewBox="0 0 32 32">
           <rect width="32" height="32" rx="8" fill="#191724" />
           <path
@@ -431,6 +450,142 @@
         <div class="sub" id="outro-t" style="font-size: 34px">
           Apache-2.0 &middot; Resurrection &middot; #KiroweenHackathon26
         </div>
+      </div>
+      <!-- subtitles: the spoken voiceover, same text as docs/ghoststack-demo.en.srt -->
+      <div id="st1" class="st clip" data-start="0.16" data-duration="2.36" data-track-index="7">
+        <span>Hey, do you remember that anyone used to be</span>
+      </div>
+      <div id="st2" class="st clip" data-start="2.56" data-duration="2.2" data-track-index="7">
+        <span>able to build a small app out of cards?</span>
+      </div>
+      <div id="st3" class="st clip" data-start="4.8" data-duration="1.96" data-track-index="7">
+        <span>That idea faded from modern machines.</span>
+      </div>
+      <div id="st4" class="st clip" data-start="6.8" data-duration="2.04" data-track-index="7">
+        <span>So GhostStack brings it back.</span>
+      </div>
+      <div id="st5" class="st clip" data-start="8.88" data-duration="1.68" data-track-index="7">
+        <span>This is the live GhostStack app.</span>
+      </div>
+      <div id="st6" class="st clip" data-start="10.8" data-duration="2.52" data-track-index="7">
+        <span>I pick a template, open the preview, and play.</span>
+      </div>
+      <div id="st7" class="st clip" data-start="13.36" data-duration="1.8" data-track-index="7">
+        <span>Answer wrong, try again.</span>
+      </div>
+      <div id="st8" class="st clip" data-start="15.2" data-duration="1.56" data-track-index="7">
+        <span>Answer right, the next card.</span>
+      </div>
+      <div id="st9" class="st clip" data-start="16.8" data-duration="1.48" data-track-index="7">
+        <span>Each element has behaviors.</span>
+      </div>
+      <div id="st10" class="st clip" data-start="18.32" data-duration="1.16" data-track-index="7">
+        <span>I edit them as blocks,</span>
+      </div>
+      <div id="st11" class="st clip" data-start="19.52" data-duration="2.2" data-track-index="7">
+        <span>or as a small script called GhostScript.</span>
+      </div>
+      <div id="st12" class="st clip" data-start="21.76" data-duration="1.8" data-track-index="7">
+        <span>Both change the same safe tree.</span>
+      </div>
+      <div id="st13" class="st clip" data-start="23.6" data-duration="2.44" data-track-index="7">
+        <span>No eval, no generated JavaScript.</span>
+      </div>
+      <div id="st14" class="st clip" data-start="26.08" data-duration="1.08" data-track-index="7">
+        <span>AI is optional.</span>
+      </div>
+      <div id="st15" class="st clip" data-start="27.2" data-duration="3.32" data-track-index="7">
+        <span>Here, a local model on my PC: Ollama with gemma3.</span>
+      </div>
+      <div id="st16" class="st clip" data-start="30.56" data-duration="1.64" data-track-index="7">
+        <span>I ask for a result card.</span>
+      </div>
+      <div id="st17" class="st clip" data-start="32.24" data-duration="2.42" data-track-index="7">
+        <span>The plan is checked on a copy of the project,</span>
+      </div>
+      <div id="st18" class="st clip" data-start="34.7" data-duration="1.66" data-track-index="7">
+        <span>then shown in plain sentences.</span>
+      </div>
+      <div id="st19" class="st clip" data-start="36.4" data-duration="1.46" data-track-index="7">
+        <span>Nothing changes until I approve.</span>
+      </div>
+      <div id="st20" class="st clip" data-start="37.9" data-duration="1.86" data-track-index="7">
+        <span>One approval is one undo step,</span>
+      </div>
+      <div id="st21" class="st clip" data-start="39.8" data-duration="1.16" data-track-index="7">
+        <span>so I can revert it.</span>
+      </div>
+      <div id="st22" class="st clip" data-start="41.0" data-duration="2.48" data-track-index="7">
+        <span>Then I export a standalone web app.</span>
+      </div>
+      <div id="st23" class="st clip" data-start="43.52" data-duration="5.0" data-track-index="7">
+        <span>It opens from a file, with no editor, no server and no AI.</span>
+      </div>
+      <div id="st24" class="st clip" data-start="48.56" data-duration="1.64" data-track-index="7">
+        <span>Now, how it was built.</span>
+      </div>
+      <div id="st25" class="st clip" data-start="50.24" data-duration="1.8" data-track-index="7">
+        <span>I built it in the Kiro IDE.</span>
+      </div>
+      <div id="st26" class="st clip" data-start="52.08" data-duration="1.84" data-track-index="7">
+        <span>The agent works in the repository</span>
+      </div>
+      <div id="st27" class="st clip" data-start="53.96" data-duration="2.24" data-track-index="7">
+        <span>while hooks and tests check every turn.</span>
+      </div>
+      <div id="st28" class="st clip" data-start="56.24" data-duration="2.68" data-track-index="7">
+        <span>Eleven specs turn each chunk into requirements,</span>
+      </div>
+      <div id="st29" class="st clip" data-start="58.96" data-duration="1.0" data-track-index="7">
+        <span>design and tasks.</span>
+      </div>
+      <div id="st30" class="st clip" data-start="60.0" data-duration="1.93" data-track-index="7">
+        <span>Ten steering files carry the rules,</span>
+      </div>
+      <div id="st31" class="st clip" data-start="61.97" data-duration="1.63" data-track-index="7">
+        <span>in all four inclusion modes.</span>
+      </div>
+      <div id="st32" class="st clip" data-start="63.65" data-duration="3.02" data-track-index="7">
+        <span>Four hooks block secrets and eval before they are written,</span>
+      </div>
+      <div id="st33" class="st clip" data-start="66.71" data-duration="1.6" data-track-index="7">
+        <span>and typecheck after each turn.</span>
+      </div>
+      <div id="st34" class="st clip" data-start="68.35" data-duration="3.24" data-track-index="7">
+        <span>Three custom agents split the work across git worktrees.</span>
+      </div>
+      <div id="st35" class="st clip" data-start="71.63" data-duration="3.0" data-track-index="7">
+        <span>Property tests found a card id that broke export,</span>
+      </div>
+      <div id="st36" class="st clip" data-start="74.67" data-duration="2.44" data-track-index="7">
+        <span>so it is fixed at the domain boundary.</span>
+      </div>
+      <div id="st37" class="st clip" data-start="77.15" data-duration="2.76" data-track-index="7">
+        <span>And GhostStack has its own MCP server,</span>
+      </div>
+      <div id="st38" class="st clip" data-start="79.95" data-duration="1.6" data-track-index="7">
+        <span>so an outside agent can propose a</span>
+      </div>
+      <div id="st39" class="st clip" data-start="81.59" data-duration="2.0" data-track-index="7">
+        <span>change that still waits for my approval.</span>
+      </div>
+      <div id="st40" class="st clip" data-start="83.63" data-duration="2.17" data-track-index="7">
+        <span>820 unit and property tests,</span>
+      </div>
+      <div id="st41" class="st clip" data-start="85.84" data-duration="3.35" data-track-index="7">
+        <span>87 browser flows, and zero audit findings.</span>
+      </div>
+      <div id="st42" class="st clip" data-start="89.23" data-duration="1.8" data-track-index="7">
+        <span>This is GhostStack.</span>
+      </div>
+      <div id="st43" class="st clip" data-start="91.07" data-duration="1.82" data-track-index="7">
+        <span>Open source, live on the web,</span>
+      </div>
+      <div id="st44" class="st clip" data-start="92.93" data-duration="3.22" data-track-index="7">
+        <span>and built with Kiro for the Resurrection category.</span>
+      </div>
+      <div id="st45" class="st clip" data-start="96.19" data-duration="1.56" data-track-index="7">
+        <span>Thank you, and try it now.</span>
       </div>
     </div>
     <script>
@@ -470,18 +625,18 @@
         { y: 0, scale: 1, duration: 0.8, ease: 'power3.out' },
         0.1,
       );
-      tl.fromTo('#kiro-h', { scale: 0.9 }, { scale: 1, duration: 0.9, ease: 'back.out(1.6)' }, 77.1);
+      tl.fromTo('#kiro-h', { scale: 0.9 }, { scale: 1, duration: 0.9, ease: 'back.out(1.6)' }, 48.6);
       tl.fromTo(
         '.stat',
         { y: 40, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.5, stagger: 0.3, ease: 'power3.out' },
-        130,
+        84.05,
       );
       tl.fromTo(
         '#outro-u1, #outro-u2',
         { y: 30, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.5, stagger: 0.35, ease: 'power3.out' },
-        136.2,
+        90.3,
       );
       window.__timelines['main'] = tl;
       tl.seek(0);

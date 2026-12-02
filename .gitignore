@@ -18,3 +18,8 @@ out/
 demo-video/.hyperframes/
 demo-video/assets/*.mp4
 .env.local
+
+# Third-party audio: the licence forbids redistributing the source file, so it is not committed.
+docs/Pale_Winter.mp3
+# Raw screen and voice recordings (one shows an editor tab list); the rendered video is built from them locally.
+docs/*.mp4

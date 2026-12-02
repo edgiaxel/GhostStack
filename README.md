@@ -1,6 +1,6 @@
 # GhostStack
 
-**HyperCard, resurrected. Build small apps from cards. Local-first. Optional AI that asks before it touches your work.**
+**Card-based apps, resurrected. Build small apps from cards. Local-first. Optional AI that asks before it touches your work.**
 
 [**Live app**](https://ghoststack-tau.vercel.app) · [Demo video](#demo-video) · [How Kiro built it](#built-with-kiro) · [Submission text](docs/SUBMISSION.md)
 
@@ -30,7 +30,7 @@ The full write-up (what worked, what did not, with evidence): [`docs/KIRO-USAGE.
 
 ## Why a resurrection
 
-HyperCard let ordinary people build interactive apps from cards, buttons and a small script. It no longer runs on current computers, and nothing replaced the idea: small, personal, scriptable apps that you own.
+The classic card-and-stack tools let ordinary people build interactive apps from cards, buttons and a small script. It no longer runs on current computers, and nothing replaced the idea: small, personal, scriptable apps that you own.
 
 GhostStack brings it back for the browser.
 
@@ -47,7 +47,9 @@ AI is optional. Creating, editing, saving, preview, import and export work with 
 
 ## Demo video
 
-Under three minutes, recorded from the running app and the Kiro IDE. The script, timeline and voiceover text are in [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). The video source is a HyperFrames project in [`demo-video/`](demo-video); the app scenes are recorded by [`scripts/demo/record.mjs`](scripts/demo/record.mjs).
+![GhostStack: build apps from cards, built with Kiro](docs/media/thumbnail.png)
+
+Under two minutes (1:38), recorded from the running app and the Kiro IDE. The script, timeline and voiceover text are in [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). The video source is a HyperFrames project in [`demo-video/`](demo-video); the app scenes are recorded by [`scripts/demo/record.mjs`](scripts/demo/record.mjs).
 
 YouTube link: see [`docs/SUBMISSION.md`](docs/SUBMISSION.md) (added when the video is public).
 
